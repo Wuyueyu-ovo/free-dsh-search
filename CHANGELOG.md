@@ -8,7 +8,7 @@
 
 ### Changed
 
-- 兼容 DSH `0.3.0-rc.2`：`engines.dsh` 由 `^0.2.2-rc.3` 放宽为 `^0.2.2-rc.3 || ^0.3.0-rc.2`，0.2 线与 0.3 线都能装；在 0.3.0-rc.2 上实测真实搜索、聚合降级、来源标注与 `lastProvider` 落盘通过。
+- 兼容 DSH `0.3.0-rc.2`：`engines.dsh` 由 `^0.2.2-rc.3` 放宽为 `^0.2.2-rc.3 || ^0.3.0-rc.2`，0.2 线与 0.3 线都能装；在 0.3.0-rc.2 上实测真实搜索、聚合降级、来源标注、`lastProvider` 落盘与插件页面板均通过。
 - 复核 `0.2.2-rc.5` → `0.3.0-rc.2` 的插件接口：web 搜索注册、`connection.fetch` 精确路由与信封、`plugins.bundle.config` 槽位、`configEditor`、凭据与 locale 接口均未变；唯一差异是 `WebError` 的父类迁到 `@deepseek-ai/dsh-error`，对插件透明。
 
 ## [2.0.1] - 2026-11-19

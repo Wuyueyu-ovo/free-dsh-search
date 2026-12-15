@@ -56,7 +56,7 @@ A DSH "version" and a DSH "surface" are separate things. This bundle has two hal
 | `0.2.2-rc.3` | **Verified** (every item below checked) |
 | `0.2.2-rc.5` | **Verified**: real searches, fallback chain, source annotation, `lastProvider` persistence and the panel's test RPC all pass |
 | Later `0.2.x` releases such as `0.2.2` / `0.2.3-rc.x` | Installs (`engines.dsh` includes `^0.2.2-rc.3`), unverified |
-| `0.3.0-rc.2` | **Host half verified**: real searches, fallback chain, source annotation and `lastProvider` persistence all pass; the panel still needs one click on 0.3 |
+| `0.3.0-rc.2` | **Verified**: real searches, fallback chain, source annotation, `lastProvider` persistence and the Plugins page panel (open, one-click test) all pass |
 | `0.3.0` and 0.3.x | Installs (`engines.dsh` includes `^0.3.0-rc.2`), unverified |
 | `0.4.0` and newer | Refused by `engines.dsh`; a per-profile version exemption is required |
 
@@ -70,7 +70,7 @@ Across `0.2.2-rc.5` → `0.3.0-rc.2` each surface was re-checked: the `ctx.web.r
 
 | Surface | Search (Host) | Panel (Client) | Status |
 |---|---|---|---|
-| **Desktop · Windows** (Electron, packed in `app.asar`) | ✅ | ✅ | **Verified** fully on 0.2.2-rc.3 and 0.2.2-rc.5; the Host half re-verified on 0.3.0-rc.2, panel pending |
+| **Desktop · Windows** (Electron, packed in `app.asar`) | ✅ | ✅ | **Verified** fully on 0.2.2-rc.3, 0.2.2-rc.5 and 0.3.0-rc.2 |
 | **Desktop · macOS** | should work | should work | **Not tested**. Same packaging, no platform-specific code; if `@deepseek-ai/dsh-web` cannot be resolved inside the archive, errors degrade to a local class that still carries `code` |
 | **Web (`dsh web` / npm install, browser)** | ✅ | ✅ | **Not tested**. Only the install layout differs (no asar); in a nested pnpm layout resolution falls back as above |
 | **Headless CLI (headless / ACP / SDK profiles)** | ✅ when a `web` service row exists | ❌ no browser surface | Put keys in `$DSH_HOME/.credentials.yaml` or the environment and pin `searchProvider` in the profile config |

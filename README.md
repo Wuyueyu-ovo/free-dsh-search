@@ -59,7 +59,7 @@ DSH 的「版本」和「形态」是两件事，能跑什么取决于两者的�
 | `0.2.2-rc.3` | **实测可用**（下表逐项验证过） |
 | `0.2.2-rc.5` | **实测可用**：真实搜索、聚合降级、来源标注、`lastProvider` 落盘，以及面板的测试 RPC 均通过 |
 | `0.2.2` / `0.2.3-rc.x` 等 0.2.x 后续版本 | 装得上（`engines.dsh` 含 `^0.2.2-rc.3`），未验证 |
-| `0.3.0-rc.2` | **Host 半实测可用**：真实搜索、聚合降级、来源标注、`lastProvider` 落盘均通过；面板待你在 0.3 上点一次 |
+| `0.3.0-rc.2` | **实测可用**：真实搜索、聚合降级、来源标注、`lastProvider` 落盘，以及插件页面板（打开、一键测试）均通过 |
 | `0.3.0` 及 0.3.x | 装得上（`engines.dsh` 含 `^0.3.0-rc.2`），未验证 |
 | `0.4.0` 及以后 | 被 `engines.dsh` 拒绝，需在 profile 里授予版本豁免后再装 |
 
@@ -73,7 +73,7 @@ DSH 的「版本」和「形态」是两件事，能跑什么取决于两者的�
 
 | 形态 | 搜索（Host 半） | 插件页面板（Client 半） | 状态 |
 |---|---|---|---|
-| **Desktop · Windows**（Electron，打包在 `app.asar`） | ✅ | ✅ | **实测**：本机 0.2.2-rc.3 与 0.2.2-rc.5 全通；0.3.0-rc.2 的 Host 半复测通过，面板待复测 |
+| **Desktop · Windows**（Electron，打包在 `app.asar`） | ✅ | ✅ | **实测**：本机 0.2.2-rc.3、0.2.2-rc.5、0.3.0-rc.2 全通 |
 | **Desktop · macOS** | 理论可用 | 理论可用 | **未实测**。同一套打包，无平台相关代码；asar 内解析不到 `@deepseek-ai/dsh-web` 时会退化成带 `code` 的本地错误类，不会因此崩 |
 | **Web（`dsh web` / npm 安装，浏览器）** | ✅ | ✅ | **未实测**。差别只在安装布局（非 asar）；pnpm 嵌套布局下若解析不到 `@deepseek-ai/dsh-web`，同上走兜底 |
 | **CLI 无界面（headless / ACP / SDK profile）** | ✅（只要有 `web` 服务行） | ❌ 没有浏览器面 | Key 需写进 `$DSH_HOME/.credentials.yaml` 或环境变量，`searchProvider` 需在 profile 配置里钉住 |
