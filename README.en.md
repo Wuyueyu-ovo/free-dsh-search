@@ -55,25 +55,29 @@ A DSH "version" and a DSH "surface" are separate things. This bundle has two hal
 |---|---|
 | `0.2.2-rc.3` | **Verified** (every item below checked) |
 | `0.2.2-rc.5` | **Verified**: real searches, fallback chain, source annotation, `lastProvider` persistence and the panel's test RPC all pass |
-| Later `0.2.x` releases such as `0.2.2` / `0.2.3-rc.x` | Installs (`engines.dsh: ^0.2.2-rc.3`), unverified |
-| `0.3.0` and newer | Refused by `engines.dsh`; a per-profile version exemption is required |
+| Later `0.2.x` releases such as `0.2.2` / `0.2.3-rc.x` | Installs (`engines.dsh` includes `^0.2.2-rc.3`), unverified |
+| `0.3.0-rc.2` | **Host half verified**: real searches, fallback chain, source annotation and `lastProvider` persistence all pass; the panel still needs one click on 0.3 |
+| `0.3.0` and 0.3.x | Installs (`engines.dsh` includes `^0.3.0-rc.2`), unverified |
+| `0.4.0` and newer | Refused by `engines.dsh`; a per-profile version exemption is required |
 
-The range is evaluated by dsh itself with `semver.satisfies(..., { includePrerelease: true })`, so prereleases on the 0.2 line are not rejected. It describes the whole 0.2 line, not per-release testing — re-run the checklist below after upgrading.
+`engines.dsh` is now `^0.2.2-rc.3 || ^0.3.0-rc.2`, evaluated by dsh itself with `semver.satisfies(..., { includePrerelease: true })`, so prereleases on either line are not rejected. The ranges describe whole lines, not per-release testing — re-run the checklist below after upgrading.
 
 Since `0.2.2-rc.4` the shipped base composition no longer pins `web.searchProvider` to `deepseek-search-api`; the default is route-based auto-selection (Messages search on DeepSeek model routes). A profile that already pins `free-search` is unaffected. With nothing pinned, the seam silently prefers DeepSeek's providers instead of raising an ambiguity error — exactly the new default (`undefined`) this plugin's one-time adoption covers.
+
+Across `0.2.2-rc.5` → `0.3.0-rc.2` each surface was re-checked: the `ctx.web.registerSearchProvider` / `WebSearchProvider` contract, the exact `ctx.connection.fetch.register` route and envelope, the `plugins.bundle.config` slot with its `view`/`form` props, `configEditor.configuration()` / `edit()`, `ctx.credentials.resolve` / `describe`, `ctx.locale.register` / `bind`, `ctx.remote.credentials` and the `credentials/reference-updated` event are all unchanged. The one difference is `WebError`'s base class moving from `@deepseek-ai/dsh-llm` to `@deepseek-ai/dsh-error`, which is transparent to the plugin. This release had only been blocked by the version gate; widening `engines.dsh` was enough to load it.
 
 ### Surfaces and platforms
 
 | Surface | Search (Host) | Panel (Client) | Status |
 |---|---|---|---|
-| **Desktop · Windows** (Electron, packed in `app.asar`) | ✅ | ✅ | **Verified** fully on 0.2.2-rc.3 and 0.2.2-rc.5 |
+| **Desktop · Windows** (Electron, packed in `app.asar`) | ✅ | ✅ | **Verified** fully on 0.2.2-rc.3 and 0.2.2-rc.5; the Host half re-verified on 0.3.0-rc.2, panel pending |
 | **Desktop · macOS** | should work | should work | **Not tested**. Same packaging, no platform-specific code; if `@deepseek-ai/dsh-web` cannot be resolved inside the archive, errors degrade to a local class that still carries `code` |
 | **Web (`dsh web` / npm install, browser)** | ✅ | ✅ | **Not tested**. Only the install layout differs (no asar); in a nested pnpm layout resolution falls back as above |
 | **Headless CLI (headless / ACP / SDK profiles)** | ✅ when a `web` service row exists | ❌ no browser surface | Put keys in `$DSH_HOME/.credentials.yaml` or the environment and pin `searchProvider` in the profile config |
 
 Notes:
 
-- Node: the plugin needs `>=22.19.0`; dsh 0.2.2-rc.3 itself requires `>=24.9.0`, so dsh decides in practice.
+- Node: the plugin needs `>=22.19.0`; dsh 0.2.2 requires `>=24.9.0` and 0.3.0-rc.2 requires `^24.22.3 || >=26.13.1`, so dsh decides in practice.
 - Without a `web` service (minimal headless compositions) the plugin stays inactive through `inject: ['web']` — no error, no half-applied state.
 - The only Windows/macOS difference that could matter is how dsh's own packages resolve from `DSH_INSTALL_DIR`; both are supported and failures degrade safely.
 
